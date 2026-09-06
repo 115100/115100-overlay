@@ -11,12 +11,12 @@ CHROMIUM_LANGS="
 
 inherit chromium-2
 
-DESCRIPTION="A simple framework for embedding Chromium-based browsers in other applications."
+DESCRIPTION="A simple framework for embedding Chromium-based browsers in other applications"
 HOMEPAGE="https://bitbucket.org/chromiumembedded/cef"
 
 # Grab from https://cef-builds.spotifycdn.com/index.html#linux64
-CEF_HASH="d58e84d"
-CHROMIUM_VERSION="147.0.7727.118"
+CEF_HASH="b129680"
+CHROMIUM_VERSION="152.0.7977.54"
 CEF_VERSION="${PV}+g${CEF_HASH}+chromium-${CHROMIUM_VERSION}"
 SRC_URI="
 	amd64? ( https://cef-builds.spotifycdn.com/cef_binary_${CEF_VERSION}_linux64_minimal.tar.bz2 -> ${P}.amd64.tar.bz2 )
