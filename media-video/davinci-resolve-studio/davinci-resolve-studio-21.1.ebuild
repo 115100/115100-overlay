@@ -18,6 +18,7 @@ KEYWORDS="~amd64"
 RESTRICT="strip"
 
 RDEPEND="
+	dev-db/sqlite:3
 	dev-qt/qtwebengine:6
 	virtual/libcrypt:=
 	virtual/libudev
@@ -25,6 +26,7 @@ RDEPEND="
 
 BDEPEND="
 	app-arch/unzip
+	dev-db/sqlite:3
 "
 
 DESTDIR="/opt/resolve"
@@ -44,6 +46,7 @@ src_prepare() {
 		rm "${S}/libs/${lib}"*
 	done
 	rm "${S}/bin/ResolvePython"
+	rm "${S}/bin/sqlite3"
 	find "${S}" -name libQt6WebEngineCore.so.6 -delete
 	default
 }
@@ -122,6 +125,7 @@ src_install() {
 	for f in bin/**/*.conf; do
 		fperms 0644 "${DESTDIR}/${f}"
 	done
+	dosym -r "$(equery files --filter=cmd dev-db/sqlite:3)" "${DESTDIR}/bin/sqlite3"
 	insopts -m0644
 
 	for f in "${D}"/**/*.plugin "${D}"/**/*.so*; do
