@@ -207,6 +207,17 @@ src_install() {
 
 	udev_dorules "share/etc/udev/rules.d/99-BlackmagicDevices.rules"
 	udev_dorules "share/etc/udev/rules.d/99-ResolveKeyboardHID.rules"
+
+	fperms a+rw "${DESTDIR}/.license"
+	fperms a+rw "${DESTDIR}/Apple Immersive"
+	fperms a+rw "${DESTDIR}/Extras"
+	fperms a+rw "${DESTDIR}/Fairlight"
+	fperms a+rw "${DESTDIR}/LUT"
+	for f in "${D}"${DESTDIR}/LUT/*/; do
+		fperms a+rw "${f#${D}}"
+	done
+	fperms a+rw "${DESTDIR}/easyDCP"
+	fperms a+rw "/var/BlackmagicDesign/DaVinci Resolve"
 }
 
 pkg_postrm() {
