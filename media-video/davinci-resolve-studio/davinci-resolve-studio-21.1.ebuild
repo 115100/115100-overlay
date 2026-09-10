@@ -18,6 +18,7 @@ KEYWORDS="~amd64"
 RESTRICT="strip"
 
 RDEPEND="
+	dev-qt/qtwebengine:6
 	virtual/libcrypt:=
 	virtual/libudev
 "
@@ -43,6 +44,7 @@ src_prepare() {
 		rm "${S}/libs/${lib}"*
 	done
 	rm "${S}/bin/ResolvePython"
+	find "${S}" -name libQt6WebEngineCore.so.6 -delete
 	default
 }
 
