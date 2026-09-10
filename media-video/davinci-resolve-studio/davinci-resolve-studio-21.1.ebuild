@@ -39,11 +39,10 @@ src_unpack() {
 }
 
 src_prepare() {
-	mkdir -p libs/disabled || die
 	for lib in "libgio-2.0" "libglib-2.0" "libgobject-2.0" "libgmodule-2.0"; do
 		rm "${S}/libs/${lib}"*
 	done
-	rm /opt/resolve/bin/ResolvePython
+	rm "${S}/bin/ResolvePython"
 	default
 }
 
