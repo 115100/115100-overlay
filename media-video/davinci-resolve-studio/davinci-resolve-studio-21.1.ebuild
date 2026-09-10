@@ -86,8 +86,9 @@ src_install() {
 
 	doins -r LUT
 
-	doins -r Onboarding
-	fperms +x "${DESTDIR}/Onboarding/DaVinci_Resolve_Welcome"
+	# Linked against qt5 which is deader than dead
+	# doins -r Onboarding
+	# fperms +x "${DESTDIR}/Onboarding/DaVinci_Resolve_Welcome"
 
 	doins -r plugins
 	doins -r "Technical Documentation"
