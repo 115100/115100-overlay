@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit desktop udev
+inherit desktop udev xdg-utils
 
 DESCRIPTION="A comprehensive solution for editing, color, effects, audio and more"
 HOMEPAGE="https://www.blackmagicdesign.com/products/davinciresolve"
@@ -43,6 +43,7 @@ src_prepare() {
 	for lib in "libgio-2.0" "libglib-2.0" "libgobject-2.0" "libgmodule-2.0"; do
 		rm "${S}/libs/${lib}"*
 	done
+	rm /opt/resolve/bin/ResolvePython
 	default
 }
 
@@ -204,8 +205,12 @@ src_install() {
 
 pkg_postrm() {
 	udev_reload
+	xdg_desktop_database_update
+	xdg_mimeinfo_database_update
 }
 
 pkg_postinst() {
 	udev_reload
+	xdg_desktop_database_update
+	xdg_mimeinfo_database_update
 }
