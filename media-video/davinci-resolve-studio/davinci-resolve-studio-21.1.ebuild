@@ -21,6 +21,7 @@ RDEPEND="
 	dev-cpp/tbb
 	dev-db/sqlite:3
 	dev-libs/glib:2
+	dev-libs/openssl:0/3
 	dev-qt/qtwebengine:6
 	llvm-runtimes/libcxx
 	media-libs/libwebp
@@ -51,12 +52,14 @@ src_prepare() {
 	rm "${S}/bin/ResolvePython"
 	rm "${S}/bin/sqlite3"
 	rm "${S}/libs/libc++"*
+	rm "${S}/libs/libcrypto"*
 	rm "${S}/libs/libcurl"*
 	rm "${S}/libs/libgio"*
 	rm "${S}/libs/libglib"*
 	rm "${S}/libs/libgmodule"*
 	rm "${S}/libs/libgobject"*
 	rm "${S}/libs/libsharpyuv"*
+	rm "${S}/libs/libssl"*
 	rm "${S}/libs/libtbbmalloc"*
 	rm "${S}/libs/libwebp"*
 	default
