@@ -115,7 +115,9 @@ src_install() {
 	doins share/default_cm_config.bin
 	doins share/log-conf.xml
 	doins share/remote-monitor-log-conf.xml
-	dolib.so share/panels/*.so
+
+	insinto ${DESTDIR}/libs
+	doins share/panels/*.so
 
 	insinto ${DESTDIR}
 	doins -r BlackmagicRAWPlayer
