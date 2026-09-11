@@ -45,12 +45,15 @@ src_unpack() {
 }
 
 src_prepare() {
-	for lib in "libgio-2.0" "libglib-2.0" "libgobject-2.0" "libgmodule-2.0" "libtbbmalloc" "libc++"; do
-		rm "${S}/libs/${lib}"*
-	done
+	find "${S}" -name libQt6WebEngineCore.so.6 -delete
 	rm "${S}/bin/ResolvePython"
 	rm "${S}/bin/sqlite3"
-	find "${S}" -name libQt6WebEngineCore.so.6 -delete
+	rm "${S}/libs/libc++"*
+	rm "${S}/libs/libgio"*
+	rm "${S}/libs/libglib"*
+	rm "${S}/libs/libgmodule"*
+	rm "${S}/libs/libgobject"*
+	rm "${S}/libs/libtbbmalloc"*
 	default
 }
 
