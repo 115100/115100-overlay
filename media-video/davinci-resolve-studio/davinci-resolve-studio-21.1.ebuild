@@ -23,6 +23,7 @@ RDEPEND="
 	dev-libs/glib:2
 	dev-qt/qtwebengine:6
 	llvm-runtimes/libcxx
+	media-libs/libwebp
 	virtual/libcrypt:=
 	virtual/libudev
 "
@@ -53,7 +54,9 @@ src_prepare() {
 	rm "${S}/libs/libglib"*
 	rm "${S}/libs/libgmodule"*
 	rm "${S}/libs/libgobject"*
+	rm "${S}/libs/libsharpyuv"*
 	rm "${S}/libs/libtbbmalloc"*
+	rm "${S}/libs/libwebp"*
 	default
 }
 
