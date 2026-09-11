@@ -24,6 +24,7 @@ RDEPEND="
 	dev-qt/qtwebengine:6
 	llvm-runtimes/libcxx
 	media-libs/libwebp
+	net-misc/curl
 	virtual/libcrypt:=
 	virtual/libudev
 "
@@ -50,6 +51,7 @@ src_prepare() {
 	rm "${S}/bin/ResolvePython"
 	rm "${S}/bin/sqlite3"
 	rm "${S}/libs/libc++"*
+	rm "${S}/libs/libcurl"*
 	rm "${S}/libs/libgio"*
 	rm "${S}/libs/libglib"*
 	rm "${S}/libs/libgmodule"*
