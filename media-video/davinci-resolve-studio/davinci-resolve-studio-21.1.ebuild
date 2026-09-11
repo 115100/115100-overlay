@@ -213,6 +213,7 @@ src_install() {
 	insinto /usr/share/mime/packages
 	doins share/blackmagicraw.xml
 
+	udev_dorules "${FILESDIR}/75-sdx.rules"
 	udev_dorules "share/etc/udev/rules.d/99-BlackmagicDevices.rules"
 	udev_dorules "share/etc/udev/rules.d/99-ResolveKeyboardHID.rules"
 
