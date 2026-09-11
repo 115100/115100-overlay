@@ -18,6 +18,7 @@ KEYWORDS="~amd64"
 RESTRICT="strip"
 
 RDEPEND="
+	dev-cpp/tbb
 	dev-db/sqlite:3
 	dev-qt/qtwebengine:6
 	virtual/libcrypt:=
@@ -42,7 +43,7 @@ src_unpack() {
 }
 
 src_prepare() {
-	for lib in "libgio-2.0" "libglib-2.0" "libgobject-2.0" "libgmodule-2.0"; do
+	for lib in "libgio-2.0" "libglib-2.0" "libgobject-2.0" "libgmodule-2.0" "libtbbmalloc"; do
 		rm "${S}/libs/${lib}"*
 	done
 	rm "${S}/bin/ResolvePython"
