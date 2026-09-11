@@ -20,6 +20,7 @@ RESTRICT="strip"
 RDEPEND="
 	dev-cpp/tbb
 	dev-db/sqlite:3
+	dev-libs/glib:2
 	dev-qt/qtwebengine:6
 	virtual/libcrypt:=
 	virtual/libudev
