@@ -15,8 +15,8 @@ DESCRIPTION="A simple framework for embedding Chromium-based browsers in other a
 HOMEPAGE="https://bitbucket.org/chromiumembedded/cef"
 
 # Grab from https://cef-builds.spotifycdn.com/index.html#linux64
-CEF_HASH="b129680"
-CHROMIUM_VERSION="152.0.7977.54"
+CEF_HASH="8900448"
+CHROMIUM_VERSION="158.0.8127.108"
 CEF_VERSION="${PV}+g${CEF_HASH}+chromium-${CHROMIUM_VERSION}"
 SRC_URI="
 	amd64? ( https://cef-builds.spotifycdn.com/cef_binary_${CEF_VERSION}_linux64_minimal.tar.bz2 -> ${P}.amd64.tar.bz2 )
@@ -97,7 +97,7 @@ src_install() {
 	doins cmake/cef_{macros,variables}.cmake
 
 	exeinto ${DESTDIR}/Release
-	for exc in chrome-sandbox libcef.so libEGL.so libGLESv2.so libvk_swiftshader.so libvulkan.so.1; do
+	for exc in chrome-sandbox libcef.so libvk_swiftshader.so libvulkan.so.1; do
 		doexe Release/${exc} || die
 	done
 	fperms 4755 "${DESTDIR}/Release/chrome-sandbox"
