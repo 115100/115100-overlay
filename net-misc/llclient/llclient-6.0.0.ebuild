@@ -23,7 +23,7 @@ RDEPEND="
 		dev-python/requests-toolbelt[${PYTHON_USEDEP}]
 		dev-python/requests[${PYTHON_USEDEP}]
 		dev-python/wand[${PYTHON_USEDEP}]
-		dev-python/watchdog[${PYTHON_USEDEP}]
+		>=dev-python/watchdog-7.0.0[${PYTHON_USEDEP}]
 	')
 	media-sound/alsa-utils
 	gui-apps/wl-clipboard
