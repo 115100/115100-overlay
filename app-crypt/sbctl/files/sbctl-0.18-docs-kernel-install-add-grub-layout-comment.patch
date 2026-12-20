@@ -1,0 +1,35 @@
+From ce98fe1ce0ef661a9b74ed334834197c53507c25 Mon Sep 17 00:00:00 2001
+From: Deftera186 <55022020+Deftera186@users.noreply.github.com>
+Date: Thu, 12 Feb 2026 00:16:55 +0200
+Subject: [PATCH 2/4] docs(kernel-install): add grub layout comment
+
+(cherry picked from commit d6cc06e9b9c66c7bdf2809ae35a5442fd5dde882)
+---
+ contrib/kernel-install/91-sbctl.install | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/contrib/kernel-install/91-sbctl.install b/contrib/kernel-install/91-sbctl.install
+index cd1a267bbc8d..a5131046e625 100755
+--- a/contrib/kernel-install/91-sbctl.install
++++ b/contrib/kernel-install/91-sbctl.install
+@@ -4,6 +4,7 @@
+ COMMAND="$1"
+ KERNEL_VERSION="$2"
+ ENTRY_DIR_ABS="$3"
++# shellcheck disable=SC2034  # Unused variables left for readability
+ KERNEL_IMAGE="$4"
+ 
+ if [ "$KERNEL_INSTALL_LAYOUT" = "uki" ]; then
+@@ -20,6 +21,9 @@ if [ "$KERNEL_INSTALL_LAYOUT" = "uki" ]; then
+ 	else
+ 		IMAGE_FILE="$UKI_DIR/$KERNEL_INSTALL_ENTRY_TOKEN-$KERNEL_VERSION.efi"
+ 	fi
++# Gentoo uses grub layout where kernel-install doesn't copy the kernel
++# to the entry directory but installs it to /boot/ directly.
++# See: https://github.com/Foxboron/sbctl/issues/491
+ elif [ "$KERNEL_INSTALL_LAYOUT" = "grub" ]; then
+ 	IMAGE_FILE="$KERNEL_IMAGE"
+ else
+-- 
+2.56.1
+

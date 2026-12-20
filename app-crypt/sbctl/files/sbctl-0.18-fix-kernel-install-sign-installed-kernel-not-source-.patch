@@ -1,0 +1,40 @@
+From b558723fd4e06c3d05883bcbd0f9763ed08cb0ab Mon Sep 17 00:00:00 2001
+From: Deftera186 <55022020+Deftera186@users.noreply.github.com>
+Date: Mon, 16 Feb 2026 00:00:34 +0200
+Subject: [PATCH 3/4] fix(kernel-install): sign installed kernel, not source
+ image
+
+For layout=grub, $KERNEL_IMAGE ($4) points to the source kernel
+(e.g. /lib/modules/.../vmlinuz -> build tree bzImage), not the copy
+that 90-compat.install places at /boot/kernel-<version>. Sign the
+installed copy that GRUB actually boots from.
+
+(cherry picked from commit ba8ae45eb0e0da962bd46df8ab3a41dd6ae369f2)
+---
+ contrib/kernel-install/91-sbctl.install | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/contrib/kernel-install/91-sbctl.install b/contrib/kernel-install/91-sbctl.install
+index a5131046e625..620fb5d1bf4e 100755
+--- a/contrib/kernel-install/91-sbctl.install
++++ b/contrib/kernel-install/91-sbctl.install
+@@ -21,11 +21,13 @@ if [ "$KERNEL_INSTALL_LAYOUT" = "uki" ]; then
+ 	else
+ 		IMAGE_FILE="$UKI_DIR/$KERNEL_INSTALL_ENTRY_TOKEN-$KERNEL_VERSION.efi"
+ 	fi
+-# Gentoo uses grub layout where kernel-install doesn't copy the kernel
+-# to the entry directory but installs it to /boot/ directly.
++# layout=grub is a Gentoo convention (not upstream systemd). Gentoo's
++# 90-compat.install copies the kernel to /boot/kernel-<version>, so we
++# must sign the installed copy, not the source $KERNEL_IMAGE (which may
++# point to the build tree, e.g. /usr/src/linux-.../arch/x86/boot/bzImage).
+ # See: https://github.com/Foxboron/sbctl/issues/491
+ elif [ "$KERNEL_INSTALL_LAYOUT" = "grub" ]; then
+-	IMAGE_FILE="$KERNEL_IMAGE"
++	IMAGE_FILE="/boot/kernel-${KERNEL_VERSION}"
+ else
+ 	IMAGE_FILE="$ENTRY_DIR_ABS/linux"
+ fi
+-- 
+2.56.1
+

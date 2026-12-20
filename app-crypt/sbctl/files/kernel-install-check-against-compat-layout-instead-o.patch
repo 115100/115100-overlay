@@ -1,0 +1,27 @@
+From d21bbc6e74307b16b1a508fd5a3ada764c4612be Mon Sep 17 00:00:00 2001
+From: 115100 <git@three-sigma.org>
+Date: Sun, 20 Dec 2026 21:50:18 +0000
+Subject: [PATCH 4/4] kernel-install: check against compat layout instead of
+ grub
+
+compat is grub layout without the grub config update.
+---
+ contrib/kernel-install/91-sbctl.install | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/contrib/kernel-install/91-sbctl.install b/contrib/kernel-install/91-sbctl.install
+index 620fb5d1bf4e..6f99b2f4bb6d 100755
+--- a/contrib/kernel-install/91-sbctl.install
++++ b/contrib/kernel-install/91-sbctl.install
+@@ -26,7 +26,7 @@ if [ "$KERNEL_INSTALL_LAYOUT" = "uki" ]; then
+ # must sign the installed copy, not the source $KERNEL_IMAGE (which may
+ # point to the build tree, e.g. /usr/src/linux-.../arch/x86/boot/bzImage).
+ # See: https://github.com/Foxboron/sbctl/issues/491
+-elif [ "$KERNEL_INSTALL_LAYOUT" = "grub" ]; then
++elif [ "$KERNEL_INSTALL_LAYOUT" = "compat" ]; then
+ 	IMAGE_FILE="/boot/kernel-${KERNEL_VERSION}"
+ else
+ 	IMAGE_FILE="$ENTRY_DIR_ABS/linux"
+-- 
+2.56.1
+

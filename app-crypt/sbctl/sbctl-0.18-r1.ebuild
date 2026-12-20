@@ -15,6 +15,13 @@ LICENSE="Apache-2.0 BSD BSD-2 MIT"
 SLOT="0"
 KEYWORDS="amd64"
 
+PATCHES=(
+	"${FILESDIR}"/${P}-fix-kernel-install-support-grub-layout.patch
+	"${FILESDIR}"/${P}-docs-kernel-install-add-grub-layout-comment.patch
+	"${FILESDIR}"/${P}-fix-kernel-install-sign-installed-kernel-not-source-.patch
+	"${FILESDIR}"/kernel-install-check-against-compat-layout-instead-o.patch
+)
+
 BDEPEND="app-text/asciidoc
 	verify-sig? ( sec-keys/openpgp-keys-foxboron )"
 

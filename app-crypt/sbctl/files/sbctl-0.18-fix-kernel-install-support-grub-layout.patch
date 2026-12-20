@@ -1,0 +1,40 @@
+From de62dfa340bedb06128930f10703a42d0cb288a7 Mon Sep 17 00:00:00 2001
+From: Deftera186 <55022020+Deftera186@users.noreply.github.com>
+Date: Tue, 10 Feb 2026 23:16:27 +0200
+Subject: [PATCH 1/4] fix(kernel-install): support grub layout
+
+(cherry picked from commit 40cb23fcb9968d05ed9c0c18c58c23896f345890)
+---
+ contrib/kernel-install/91-sbctl.install | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/contrib/kernel-install/91-sbctl.install b/contrib/kernel-install/91-sbctl.install
+index 7f3cafffc9a6..cd1a267bbc8d 100755
+--- a/contrib/kernel-install/91-sbctl.install
++++ b/contrib/kernel-install/91-sbctl.install
+@@ -4,11 +4,8 @@
+ COMMAND="$1"
+ KERNEL_VERSION="$2"
+ ENTRY_DIR_ABS="$3"
+-# shellcheck disable=SC2034  # Unused variables left for readability
+ KERNEL_IMAGE="$4"
+ 
+-IMAGE_FILE="$ENTRY_DIR_ABS/linux"
+-
+ if [ "$KERNEL_INSTALL_LAYOUT" = "uki" ]; then
+ 	UKI_DIR="$KERNEL_INSTALL_BOOT_ROOT/EFI/Linux"
+ 	TRIES_FILE="${KERNEL_INSTALL_CONF_ROOT:-/etc/kernel}/tries"
+@@ -23,6 +20,10 @@ if [ "$KERNEL_INSTALL_LAYOUT" = "uki" ]; then
+ 	else
+ 		IMAGE_FILE="$UKI_DIR/$KERNEL_INSTALL_ENTRY_TOKEN-$KERNEL_VERSION.efi"
+ 	fi
++elif [ "$KERNEL_INSTALL_LAYOUT" = "grub" ]; then
++	IMAGE_FILE="$KERNEL_IMAGE"
++else
++	IMAGE_FILE="$ENTRY_DIR_ABS/linux"
+ fi
+ 
+ case "$COMMAND" in
+-- 
+2.56.1
+
